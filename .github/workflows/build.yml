@@ -1,0 +1,25 @@
+name: Vcpkg Workflow
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Deps
+        run: sudo apt -y update && sudo apt -y install cmake build-essential
+
+      - name: Retrieve Vcpkg
+        run: git clone https://github.com/microsoft/vcpkg.git && cd vcpkg && ./bootstrap-vcpkg.sh && export PATH="$PATH:$PWD" && export VCPKG_ROOT="$PWD"
+
+      - name: Install dependencies
+        run: vcpkg install
